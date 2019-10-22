@@ -9,7 +9,6 @@ use textwrap::fill;
 mod lib;
 
 use lib::translate;
-use std::error::Error;
 
 const TEXT_WIDTH: usize = 80;
 
