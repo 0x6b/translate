@@ -9,8 +9,7 @@ pub struct GoogleTranslateSentence {
     pub trans: Option<String>,
     pub orig: Option<String>,
     backend: Option<i64>,
-    #[serde(default)]
-    translation_engine_debug_info: Vec<TranslationEngineDebugInfo>,
+    translation_engine_debug_info: Option<Vec<TranslationEngineDebugInfo>>,
     translit: Option<String>,
 }
 
