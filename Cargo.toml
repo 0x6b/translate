@@ -5,7 +5,7 @@ authors = ["kaoru <679719+0x6b@users.noreply.github.com>"]
 edition = "2018"
 
 [lib]
-name = "google_translate"
+name = "translate"
 path = "src/lib.rs"
 
 [[bin]]

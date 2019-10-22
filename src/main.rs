@@ -1,4 +1,4 @@
-use google_translate::{client, clipboard, print::Printer};
+use translate::{client, clipboard, print::Printer};
 
 fn main() {
     let p = Printer::new();
