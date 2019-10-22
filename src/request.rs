@@ -1,5 +1,5 @@
 use serde_derive::Deserialize;
-use reqwest::{header::{HeaderValue, USER_AGENT}, Error};
+use reqwest::{Client, header::{HeaderValue, USER_AGENT}, Error};
 
 #[derive(Default, Debug, Deserialize)]
 pub struct GoogleTranslateSentence {
@@ -38,7 +38,7 @@ struct LdResult {
 }
 
 pub fn translate(text: String) -> Result<Vec<GoogleTranslateSentence>, Error> {
-    let client = reqwest::Client::new();
+    let client = Client::new();
     let response = client.post("https://translate.google.com/translate_a/single")
         .header(USER_AGENT, HeaderValue::from_static("AndroidTranslate/5.3.0.RC02.130475354-53000263 5.1 phone TRANSLATE_OPM5_TEST_1"))
         .query(&[("client", "at"),
