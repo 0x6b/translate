@@ -6,8 +6,10 @@ use serde_derive::Deserialize;
 
 #[derive(Default, Debug, Deserialize)]
 pub struct GoogleTranslateSentence {
-    pub trans: Option<String>,
-    pub orig: Option<String>,
+    #[serde(rename = "orig")]
+    pub original: Option<String>,
+    #[serde(rename = "trans")]
+    pub translated: Option<String>,
     backend: Option<i64>,
     translation_engine_debug_info: Option<Vec<TranslationEngineDebugInfo>>,
     translit: Option<String>,
