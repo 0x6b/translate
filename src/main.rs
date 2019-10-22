@@ -15,6 +15,9 @@ const TEXT_WIDTH: usize = 80;
 fn main() {
     let mut ctx: ClipboardContext = ClipboardProvider::new().expect("failed to access system clipboard");
     let text = ctx.get_contents().expect("failed to get clipboard contents");
+    if text.trim().is_empty() {
+        std::process::exit(0);
+    }
     let sentences = translate(text).expect("failed to translate text");
 
     for sentence in sentences {
