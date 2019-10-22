@@ -11,32 +11,6 @@ pub struct GoogleTranslateSentence {
     translit: Option<String>,
 }
 
-#[derive(Default, Debug, Deserialize)]
-struct GoogleTranslateResponse {
-    sentences: Vec<GoogleTranslateSentence>,
-    src: String,
-    confidence: f64,
-    ld_result: LdResult,
-}
-
-#[derive(Default, Debug, Deserialize)]
-struct TranslationEngineDebugInfo {
-    model_tracking: ModelTracking,
-}
-
-#[derive(Default, Debug, Deserialize)]
-struct ModelTracking {
-    checkpoint_md5: String,
-    launch_doc: String,
-}
-
-#[derive(Default, Debug, Deserialize)]
-struct LdResult {
-    srclangs: Vec<String>,
-    srclangs_confidences: Vec<f64>,
-    extended_srclangs: Vec<String>,
-}
-
 pub fn translate(text: String) -> Result<Vec<GoogleTranslateSentence>, Error> {
     let client = Client::new();
     let response = client.post("https://translate.google.com/translate_a/single")
@@ -70,3 +44,30 @@ pub fn translate(text: String) -> Result<Vec<GoogleTranslateSentence>, Error> {
         Err(err) => Err(err)
     }
 }
+
+#[derive(Default, Debug, Deserialize)]
+struct GoogleTranslateResponse {
+    sentences: Vec<GoogleTranslateSentence>,
+    src: String,
+    confidence: f64,
+    ld_result: LdResult,
+}
+
+#[derive(Default, Debug, Deserialize)]
+struct TranslationEngineDebugInfo {
+    model_tracking: ModelTracking,
+}
+
+#[derive(Default, Debug, Deserialize)]
+struct ModelTracking {
+    checkpoint_md5: String,
+    launch_doc: String,
+}
+
+#[derive(Default, Debug, Deserialize)]
+struct LdResult {
+    srclangs: Vec<String>,
+    srclangs_confidences: Vec<f64>,
+    extended_srclangs: Vec<String>,
+}
+

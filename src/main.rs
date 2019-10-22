@@ -6,9 +6,9 @@ use clipboard::{ClipboardProvider, ClipboardContext};
 use textwrap::fill;
 use colored::*;
 
-mod request;
+mod lib;
 
-use request::translate;
+use lib::translate;
 
 const TEXT_WIDTH: usize = 80;
 
