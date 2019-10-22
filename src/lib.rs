@@ -1,5 +1,8 @@
+use reqwest::{
+    header::{HeaderValue, USER_AGENT},
+    Client, Error,
+};
 use serde_derive::Deserialize;
-use reqwest::{Client, header::{HeaderValue, USER_AGENT}, Error};
 
 #[derive(Default, Debug, Deserialize)]
 pub struct GoogleTranslateSentence {
@@ -13,9 +16,16 @@ pub struct GoogleTranslateSentence {
 
 pub fn translate(text: String) -> Result<Vec<GoogleTranslateSentence>, Error> {
     let client = Client::new();
-    let response = client.post("https://translate.google.com/translate_a/single")
-        .header(USER_AGENT, HeaderValue::from_static("AndroidTranslate/5.3.0.RC02.130475354-53000263 5.1 phone TRANSLATE_OPM5_TEST_1"))
-        .query(&[("client", "at"),
+    let response = client
+        .post("https://translate.google.com/translate_a/single")
+        .header(
+            USER_AGENT,
+            HeaderValue::from_static(
+                "AndroidTranslate/5.3.0.RC02.130475354-53000263 5.1 phone TRANSLATE_OPM5_TEST_1",
+            ),
+        )
+        .query(&[
+            ("client", "at"),
             ("dt", "t"),
             ("dt", "ld"),
             ("dt", "qca"),
@@ -29,19 +39,14 @@ pub fn translate(text: String) -> Result<Vec<GoogleTranslateSentence>, Error> {
             ("otf", "2"),
             ("iid", "1dd3b944-fa62-4b55-b330-74909a99969e"),
         ])
-        .form(&[
-            ("sl", "auto"),
-            ("tl", "ja"),
-            ("q", &text)])
+        .form(&[("sl", "auto"), ("tl", "ja"), ("q", &text)])
         .send();
     match response {
-        Ok(mut r) => {
-            match r.json::<GoogleTranslateResponse>() {
-                Ok(j) => Ok(j.sentences),
-                Err(err) => Err(err)
-            }
-        }
-        Err(err) => Err(err)
+        Ok(mut r) => match r.json::<GoogleTranslateResponse>() {
+            Ok(j) => Ok(j.sentences),
+            Err(err) => Err(err),
+        },
+        Err(err) => Err(err),
     }
 }
 
@@ -70,4 +75,3 @@ struct LdResult {
     srclangs_confidences: Vec<f64>,
     extended_srclangs: Vec<String>,
 }
-
