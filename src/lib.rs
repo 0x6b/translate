@@ -11,6 +11,7 @@ extern crate stderrlog;
 
 extern crate colored;
 extern crate strum;
+extern crate termsize;
 extern crate textwrap;
 
 pub mod client;

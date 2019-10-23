@@ -30,12 +30,6 @@ fn main() {
                 .default_value("dark"),
         )
         .arg(
-            Arg::from_usage("--width <num> 'output width'")
-                .default_value("80")
-                .required(false)
-                .validator(is_valid_usize),
-        )
-        .arg(
             Arg::from_usage("--separator <char> 'separate character'")
                 .default_value("\u{2500}")
                 .required(false)
@@ -71,7 +65,6 @@ fn main() {
         ) {
             Ok(c) => {
                 let p = Printer::new_with_param(
-                    value_t!(args, "width", usize).unwrap(),
                     args.value_of("separator").unwrap().to_string(),
                     args.value_of("theme").unwrap(),
                 );
@@ -92,12 +85,4 @@ fn has_single_char(v: String) -> Result<(), String> {
         return Err(String::from("separator should be one character"));
     }
     Ok(())
-}
-
-fn is_valid_usize(v: String) -> Result<(), String> {
-    let s = v.parse::<usize>();
-    match s {
-        Ok(_) => Ok(()),
-        Err(_) => Err(String::from("width should be usize")),
-    }
 }

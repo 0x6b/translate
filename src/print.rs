@@ -20,8 +20,15 @@ impl Printer {
         }
     }
 
-    pub fn new_with_param(text_width: usize, sep_char: String, theme: &str) -> Printer {
+    pub fn new_with_param(sep_char: String, theme: &str) -> Printer {
         trace!("enter Printer::new_with_params");
+
+        let size = termsize::get();
+        let text_width: usize = match size {
+            None => 80,
+            Some(s) => s.cols as usize - 1,
+        };
+
         debug!("text_width: {}", text_width);
         debug!("sep_char: {}", sep_char);
         Printer {
