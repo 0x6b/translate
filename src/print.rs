@@ -1,6 +1,6 @@
 use crate::client::{GoogleTranslateResult, Language, Sentence};
 use colored::*;
-use log::{debug, error, trace, warn};
+use log::{debug, trace};
 use std::str::FromStr;
 use strum::EnumProperty;
 use textwrap::fill;

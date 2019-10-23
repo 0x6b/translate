@@ -1,7 +1,7 @@
 //! Google Translate client
 
 use core::fmt;
-use log::{debug, error, info, trace, warn};
+use log::{debug, error, trace};
 use reqwest::{
     header::{HeaderValue, USER_AGENT},
     Client, Error,
