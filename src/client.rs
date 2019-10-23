@@ -8,6 +8,7 @@ use reqwest::{
 use serde_derive::Deserialize;
 use std::str::FromStr;
 use strum::EnumProperty;
+use strum::IntoEnumIterator;
 
 pub struct GoogleTranslateClient {
     from_lang: Language,
@@ -23,10 +24,10 @@ impl GoogleTranslateClient {
     }
 
     pub fn new_with_params(
-        from_lang: String,
-        to_lang: String,
+        from_lang: &str,
+        to_lang: &str,
     ) -> Result<GoogleTranslateClient, &'static str> {
-        if let (Ok(from), Ok(to)) = (Language::from_str(&from_lang), Language::from_str(&to_lang)) {
+        if let (Ok(from), Ok(to)) = (Language::from_str(from_lang), Language::from_str(to_lang)) {
             Ok(GoogleTranslateClient {
                 from_lang: from,
                 to_lang: to,
@@ -73,6 +74,12 @@ impl GoogleTranslateClient {
     }
 }
 
+pub fn supported_languages() -> Vec<String> {
+    let mut langs: Vec<_> = Language::iter().map(|x| format!("{}", x)).collect();
+    langs.sort();
+    langs
+}
+
 #[derive(Default, Debug, Deserialize)]
 pub struct GoogleTranslateSentence {
     #[serde(rename = "orig")]
@@ -111,8 +118,8 @@ struct LdResult {
 }
 
 // https://cloud.google.com/translate/docs/languages
-#[derive(Debug, EnumString, EnumProperty)]
-pub enum Language {
+#[derive(Debug, EnumIter, EnumString, EnumProperty)]
+enum Language {
     #[strum(serialize = "auto", props(code = "auto", lang = "Auto detection"))]
     Auto,
     #[strum(serialize = "af", props(code = "af", lang = "Afrikaans"))]
@@ -141,13 +148,16 @@ pub enum Language {
     Ca,
     #[strum(serialize = "ceb", props(code = "ceb", lang = "Cebuano"))]
     Ceb,
-    #[strum(serialize = "zhcn", props(code = "zhcn", lang = "Chinese (Simplified"))]
+    #[strum(
+        serialize = "zhcn",
+        props(code = "zhcn", lang = "Chinese (Simplified)")
+    )]
     ZhCn,
-    #[strum(serialize = "zh", props(code = "zh", lang = "Chinese (Simplified"))]
+    #[strum(serialize = "zh", props(code = "zh", lang = "Chinese (Simplified)"))]
     Zh,
     #[strum(
         serialize = "zhtw",
-        props(code = "zhtw", lang = "Chinese (Traditional")
+        props(code = "zhtw", lang = "Chinese (Traditional)")
     )]
     ZhTw,
     #[strum(serialize = "co", props(code = "co", lang = "Corsican"))]
@@ -250,13 +260,13 @@ pub enum Language {
     Mr,
     #[strum(serialize = "mn", props(code = "mn", lang = "Mongolian"))]
     Mn,
-    #[strum(serialize = "my", props(code = "my", lang = "Myanmar (Burmese"))]
+    #[strum(serialize = "my", props(code = "my", lang = "Myanmar (Burmese)"))]
     My,
     #[strum(serialize = "ne", props(code = "ne", lang = "Nepali"))]
     Ne,
     #[strum(serialize = "no", props(code = "no", lang = "Norwegian"))]
     No,
-    #[strum(serialize = "ny", props(code = "ny", lang = "Nyanja (Chichewa"))]
+    #[strum(serialize = "ny", props(code = "ny", lang = "Nyanja (Chichewa)"))]
     Ny,
     #[strum(serialize = "ps", props(code = "ps", lang = "Pashto"))]
     Ps,
@@ -266,7 +276,7 @@ pub enum Language {
     Pl,
     #[strum(
         serialize = "pt",
-        props(code = "pt", lang = "Portuguese (Portugal, Brazil")
+        props(code = "pt", lang = "Portuguese (Portugal, Brazil)")
     )]
     Pt,
     #[strum(serialize = "pa", props(code = "pa", lang = "Punjabi"))]
@@ -287,7 +297,7 @@ pub enum Language {
     Sn,
     #[strum(serialize = "sd", props(code = "sd", lang = "Sindhi"))]
     Sd,
-    #[strum(serialize = "si", props(code = "si", lang = "Sinhala (Sinhalese"))]
+    #[strum(serialize = "si", props(code = "si", lang = "Sinhala (Sinhalese)"))]
     Si,
     #[strum(serialize = "sk", props(code = "sk", lang = "Slovak"))]
     Sk,
@@ -303,7 +313,7 @@ pub enum Language {
     Sw,
     #[strum(serialize = "sv", props(code = "sv", lang = "Swedish"))]
     Sv,
-    #[strum(serialize = "tl", props(code = "tl", lang = "Tagalog (Filipino"))]
+    #[strum(serialize = "tl", props(code = "tl", lang = "Tagalog (Filipino)"))]
     Tl,
     #[strum(serialize = "tg", props(code = "tg", lang = "Tajik"))]
     Tg,
@@ -339,7 +349,7 @@ impl fmt::Display for Language {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
         write!(
             f,
-            "{} ({})",
+            "{} - {}",
             self.get_str("code").unwrap(),
             self.get_str("lang").unwrap()
         )

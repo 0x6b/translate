@@ -3,28 +3,40 @@ extern crate clap;
 
 use clap::{App, Arg};
 
-use translate::{client::GoogleTranslateClient, clipboard, print::Printer};
+use translate::{
+    client::{supported_languages, GoogleTranslateClient},
+    clipboard,
+    print::Printer,
+};
 
 fn main() {
-    let app = App::new(crate_name!())
+    let args = App::new(crate_name!())
         .version(crate_version!())
         .author(crate_authors!())
         .about(crate_description!())
-        .arg(Arg::from_usage("-f --from <lang> 'language translated from'").default_value("auto"))
-        .arg(Arg::from_usage("-t --to <lang> 'language translated to'").default_value("ja"))
-        .arg(Arg::from_usage("-l --list 'list available languages"));
+        .arg(
+            Arg::from_usage("-f --from <lang> 'language code translated from'")
+                .default_value("auto"),
+        )
+        .arg(Arg::from_usage("-t --to <lang> 'language code translated to'").default_value("ja"))
+        .arg(Arg::from_usage(
+            "-l --list 'Lists available language codes and exit",
+        ))
+        .get_matches();
 
-    let matches = app.get_matches();
-    if let Some(o) = matches.value_of("from") {
-        println!("{}", o);
-    }
-    if let Some(o) = matches.value_of("to") {
-        println!("{}", o);
+    if args.is_present("list") {
+        for lang in supported_languages() {
+            println!("{}", lang);
+        }
+        std::process::exit(0);
     }
 
     // do nothing including error reporting when failed to get clipboard
     if let Ok(t) = clipboard::get_contents() {
-        match GoogleTranslateClient::new() {
+        match GoogleTranslateClient::new_with_params(
+            args.value_of("from").unwrap(),
+            args.value_of("to").unwrap(),
+        ) {
             Ok(c) => {
                 let p = Printer::new();
                 for s in c.translate(t).expect("failed to translate text") {
