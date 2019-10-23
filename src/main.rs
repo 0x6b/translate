@@ -14,7 +14,6 @@ fn main() {
     debug!("begin");
     let args = App::new(crate_name!())
         .version(crate_version!())
-        .author(crate_authors!())
         .about(crate_description!())
         .arg(
             Arg::from_usage("-f --from <lang> 'language code translated from'")
