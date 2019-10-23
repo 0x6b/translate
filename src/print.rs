@@ -1,6 +1,7 @@
 extern crate colored;
 extern crate textwrap;
 
+use crate::client::GoogleTranslateSentence;
 use colored::*;
 use textwrap::fill;
 
@@ -24,11 +25,19 @@ impl Printer {
         }
     }
 
-    pub fn text(&self, text: String, color: &str) {
-        println!("{}", fill(text.trim(), self.text_width).color(color));
+    pub fn print(&self, sentence: GoogleTranslateSentence) {
+        if let (Some(o), Some(t)) = (sentence.original, sentence.translated) {
+            self.separator();
+            self.text(o, "bright black");
+            self.text(t, "bright white");
+        }
     }
 
     pub fn separator(&self) {
         self.text(self.sep_char.repeat(self.text_width), "bright black");
+    }
+
+    pub fn text(&self, text: String, color: &str) {
+        println!("{}", fill(text.trim(), self.text_width).color(color));
     }
 }
