@@ -1,19 +1,18 @@
 use translate::{client::GoogleTranslateClient, clipboard, print::Printer};
 
 fn main() {
-    if let Ok(content) = clipboard::get_contents() {
-        let c = GoogleTranslateClient::new();
-        match c {
+    // do nothing including error reporting when failed to get clipboard
+    if let Ok(t) = clipboard::get_contents() {
+        match GoogleTranslateClient::new() {
             Ok(c) => {
                 let p = Printer::new();
-
-                for sentence in c.translate(content).expect("failed to translate text") {
-                    p.print(sentence);
+                for s in c.translate(t).expect("failed to translate text") {
+                    p.print(s);
                 }
                 p.separator()
             }
-            Err(err) => {
-                println!("Error: {}", err);
+            Err(e) => {
+                println!("Error: {}", e);
             }
         }
     }
