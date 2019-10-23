@@ -1,12 +1,14 @@
 use crate::client::{GoogleTranslateResult, Language, Sentence};
 use colored::*;
 use log::{debug, error, trace, warn};
+use std::str::FromStr;
 use strum::EnumProperty;
 use textwrap::fill;
 
 pub struct Printer {
     text_width: usize,
     sep_char: String,
+    theme: Theme,
 }
 
 impl Printer {
@@ -14,16 +16,18 @@ impl Printer {
         Printer {
             text_width: 80,
             sep_char: "\u{2500}".to_owned(),
+            theme: Theme::Dark,
         }
     }
 
-    pub fn new_with_param(text_width: usize, sep_char: String) -> Printer {
+    pub fn new_with_param(text_width: usize, sep_char: String, theme: &str) -> Printer {
         trace!("enter Printer::new_with_params");
         debug!("text_width: {}", text_width);
         debug!("sep_char: {}", sep_char);
         Printer {
             text_width,
             sep_char,
+            theme: Theme::from_str(theme).unwrap(),
         }
     }
 
@@ -43,7 +47,7 @@ impl Printer {
                 from.get_str("lang").unwrap(),
                 to.get_str("lang").unwrap()
             )
-            .color("bright black"),
+            .color(self.theme.get_str("default").unwrap()),
             width = self.text_width
         );
     }
@@ -51,16 +55,33 @@ impl Printer {
     fn print_sentence(&self, sentence: Sentence) {
         if let (Some(o), Some(t)) = (sentence.original, sentence.translated) {
             self.print_separator();
-            self.print_text(o, "bright black");
-            self.print_text(t, "bright white");
+            self.print_text(o, self.theme.get_str("default").unwrap());
+            self.print_text(t, self.theme.get_str("highlight").unwrap());
         }
     }
 
     fn print_separator(&self) {
-        self.print_text(self.sep_char.repeat(self.text_width), "bright black");
+        self.print_text(
+            self.sep_char.repeat(self.text_width),
+            self.theme.get_str("default").unwrap(),
+        );
     }
 
     fn print_text(&self, text: String, color: &str) {
         println!("{}", fill(text.trim(), self.text_width).color(color));
     }
+}
+
+#[derive(Debug, EnumIter, EnumString, EnumProperty)]
+pub enum Theme {
+    #[strum(
+        serialize = "dark",
+        props(highlight = "bright white", default = "bright black")
+    )]
+    Dark,
+    #[strum(
+        serialize = "light",
+        props(highlight = "black", default = "bright black")
+    )]
+    Light,
 }
