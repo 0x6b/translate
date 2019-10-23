@@ -32,9 +32,9 @@ fn main() {
         .get_matches();
 
     if args.is_present("list") {
-        println!("List of supported language:");
+        println!("List of supported languages:");
         for lang in supported_languages() {
-            println!("{}", lang);
+            println!("    {}", lang);
         }
         std::process::exit(0);
     }

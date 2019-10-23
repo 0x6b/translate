@@ -34,7 +34,7 @@ impl GoogleTranslateClient {
                 to_lang: to,
             })
         } else {
-            Err("unsupported language")
+            Err("found unsupported language. see '-l' option")
         }
     }
 
