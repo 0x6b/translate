@@ -1,6 +1,4 @@
-extern crate clipboard;
-
-use clipboard::{ClipboardContext, ClipboardProvider};
+use rust_clipboard::{ClipboardContext, ClipboardProvider};
 use std::error::Error;
 
 pub fn get_contents() -> Result<String, Box<dyn Error>> {

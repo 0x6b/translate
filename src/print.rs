@@ -1,6 +1,3 @@
-extern crate colored;
-extern crate textwrap;
-
 use crate::client::GoogleTranslateSentence;
 use colored::*;
 use textwrap::fill;
