@@ -32,6 +32,7 @@ fn main() {
         .get_matches();
 
     if args.is_present("list") {
+        println!("List of supported language:");
         for lang in supported_languages() {
             println!("{}", lang);
         }
@@ -54,10 +55,8 @@ fn main() {
         ) {
             Ok(c) => {
                 let p = Printer::new();
-                for s in c.translate(t).expect("failed to translate text") {
-                    p.print(s);
-                }
-                p.separator()
+                let result = c.translate(t).expect("failed to translate text");
+                p.print(result);
             }
             Err(e) => {
                 error!("{}", e);

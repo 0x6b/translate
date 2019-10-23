@@ -23,19 +23,40 @@ impl Printer {
         }
     }
 
-    pub fn print(&self, sentence: GoogleTranslateSentence) {
+    pub fn print(&self, result: GoogleTranslateResult) {
+        for s in result.sentences {
+            self.print_sentence(s);
+        }
+        self.print_separator();
+        self.print_languages(&result.from_lang, &result.to_lang);
+    }
+
+    fn print_languages(&self, from: &Language, to: &Language) {
+        println!(
+            "{:>width$}",
+            format!(
+                "{} → {}",
+                from.get_str("lang").unwrap(),
+                to.get_str("lang").unwrap()
+            )
+            .color("bright black"),
+            width = self.text_width
+        );
+    }
+
+    fn print_sentence(&self, sentence: Sentence) {
         if let (Some(o), Some(t)) = (sentence.original, sentence.translated) {
-            self.separator();
-            self.text(o, "bright black");
-            self.text(t, "bright white");
+            self.print_separator();
+            self.print_text(o, "bright black");
+            self.print_text(t, "bright white");
         }
     }
 
-    pub fn separator(&self) {
-        self.text(self.sep_char.repeat(self.text_width), "bright black");
+    fn print_separator(&self) {
+        self.print_text(self.sep_char.repeat(self.text_width), "bright black");
     }
 
-    pub fn text(&self, text: String, color: &str) {
+    fn print_text(&self, text: String, color: &str) {
         println!("{}", fill(text.trim(), self.text_width).color(color));
     }
 }

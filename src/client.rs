@@ -12,8 +12,8 @@ use strum::EnumProperty;
 use strum::IntoEnumIterator;
 
 pub struct GoogleTranslateClient {
-    from_lang: Language,
-    to_lang: Language,
+    pub from_lang: Language,
+    pub to_lang: Language,
 }
 
 impl GoogleTranslateClient {
@@ -38,7 +38,7 @@ impl GoogleTranslateClient {
         }
     }
 
-    pub fn translate(&self, text: String) -> Result<Vec<GoogleTranslateSentence>, Error> {
+    pub fn translate(&self, text: String) -> Result<GoogleTranslateResult, Error> {
         let client = Client::new();
         let response = client
             .post("https://translate.google.com/translate_a/single")
@@ -67,7 +67,22 @@ impl GoogleTranslateClient {
             .send();
         match response {
             Ok(mut r) => match r.json::<GoogleTranslateResponse>() {
-                Ok(j) => Ok(j.sentences),
+                Ok(j) => {
+                    let sentences = j
+                        .sentences
+                        .iter()
+                        .map(|s| Sentence {
+                            original: s.original.clone(),
+                            translated: s.translated.clone(),
+                        })
+                        .collect();
+                    debug!("{:?}", j);
+                    Ok(GoogleTranslateResult {
+                        from_lang: Language::from_str(&j.src).unwrap(),
+                        to_lang: Language::from_str(self.to_lang.get_str("code").unwrap()).unwrap(),
+                        sentences,
+                    })
+                }
                 Err(err) => Err(err),
             },
             Err(err) => Err(err),
@@ -81,8 +96,19 @@ pub fn supported_languages() -> Vec<String> {
     langs
 }
 
+pub struct GoogleTranslateResult {
+    pub from_lang: Language,
+    pub to_lang: Language,
+    pub sentences: Vec<Sentence>,
+}
+
+pub struct Sentence {
+    pub original: Option<String>,
+    pub translated: Option<String>,
+}
+
 #[derive(Default, Debug, Deserialize)]
-pub struct GoogleTranslateSentence {
+struct GoogleTranslateSentence {
     #[serde(rename = "orig")]
     pub original: Option<String>,
     #[serde(rename = "trans")]
@@ -120,7 +146,7 @@ struct LdResult {
 
 // https://cloud.google.com/translate/docs/languages
 #[derive(Debug, EnumIter, EnumString, EnumProperty)]
-enum Language {
+pub enum Language {
     #[strum(serialize = "auto", props(code = "auto", lang = "Auto detection"))]
     Auto,
     #[strum(serialize = "af", props(code = "af", lang = "Afrikaans"))]
