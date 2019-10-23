@@ -2,9 +2,14 @@
 extern crate strum_macros;
 
 extern crate clipboard as rust_clipboard;
-extern crate colored;
+
 extern crate reqwest;
 extern crate serde_derive;
+
+extern crate log;
+extern crate stderrlog;
+
+extern crate colored;
 extern crate strum;
 extern crate textwrap;
 

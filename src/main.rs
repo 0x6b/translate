@@ -2,6 +2,7 @@
 extern crate clap;
 
 use clap::{App, Arg};
+use log::{debug, error, info, trace, warn};
 
 use translate::{
     client::{supported_languages, GoogleTranslateClient},
@@ -10,6 +11,7 @@ use translate::{
 };
 
 fn main() {
+    debug!("begin");
     let args = App::new(crate_name!())
         .version(crate_version!())
         .author(crate_authors!())
@@ -22,6 +24,11 @@ fn main() {
         .arg(Arg::from_usage(
             "-l --list 'Lists available language codes and exit",
         ))
+        .arg(
+            Arg::with_name("verbosity").short("v").multiple(true).help(
+                "Specifies message verbosity (-v: warn, -vv: info, -vvv: debug, -vvvv: trace)",
+            ),
+        )
         .get_matches();
 
     if args.is_present("list") {
@@ -31,7 +38,15 @@ fn main() {
         std::process::exit(0);
     }
 
-    // do nothing including error reporting when failed to get clipboard
+    let verbose = args.occurrences_of("verbosity") as usize;
+
+    stderrlog::new()
+        .module(module_path!())
+        .verbosity(verbose)
+        .timestamp(stderrlog::Timestamp::Millisecond)
+        .init()
+        .unwrap();
+
     if let Ok(t) = clipboard::get_contents() {
         match GoogleTranslateClient::new_with_params(
             args.value_of("from").unwrap(),
@@ -45,7 +60,7 @@ fn main() {
                 p.separator()
             }
             Err(e) => {
-                println!("Error: {}", e);
+                error!("{}", e);
             }
         }
     }

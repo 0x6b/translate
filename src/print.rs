@@ -1,5 +1,6 @@
-use crate::client::GoogleTranslateSentence;
+use crate::client::{GoogleTranslateResult, Language, Sentence};
 use colored::*;
+use strum::EnumProperty;
 use textwrap::fill;
 
 pub struct Printer {
