@@ -2,7 +2,7 @@
 extern crate clap;
 
 use clap::{App, Arg};
-use log::{debug, error, info, trace, warn};
+use log::{debug, error, trace, warn};
 
 use translate::{
     client::{supported_languages, GoogleTranslateClient},
@@ -11,7 +11,6 @@ use translate::{
 };
 
 fn main() {
-    debug!("begin");
     let args = App::new(crate_name!())
         .version(crate_version!())
         .about(crate_description!())
@@ -47,6 +46,7 @@ fn main() {
         .init()
         .unwrap();
 
+    trace!("get clipboard contents");
     if let Ok(t) = clipboard::get_contents() {
         match GoogleTranslateClient::new_with_params(
             args.value_of("from").unwrap(),
@@ -61,5 +61,7 @@ fn main() {
                 error!("{}", e);
             }
         }
+    } else {
+        warn!("no clipboard contents ready for translation");
     }
 }

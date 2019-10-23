@@ -1,5 +1,6 @@
 use crate::client::{GoogleTranslateResult, Language, Sentence};
 use colored::*;
+use log::{debug, error, trace, warn};
 use strum::EnumProperty;
 use textwrap::fill;
 
@@ -17,6 +18,9 @@ impl Printer {
     }
 
     pub fn new_with_param(text_width: usize, sep_char: String) -> Printer {
+        trace!("enter Printer::new_with_params");
+        debug!("text_width: {}", text_width);
+        debug!("sep_char: {}", sep_char);
         Printer {
             text_width,
             sep_char,

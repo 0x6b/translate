@@ -1,7 +1,7 @@
 //! Google Translate client
 
 use core::fmt;
-use log::{debug, error, info, warn};
+use log::{debug, error, info, trace, warn};
 use reqwest::{
     header::{HeaderValue, USER_AGENT},
     Client, Error,
@@ -28,19 +28,26 @@ impl GoogleTranslateClient {
         from_lang: &str,
         to_lang: &str,
     ) -> Result<GoogleTranslateClient, &'static str> {
+        trace!("enter GoogleTranslateClient::new_with_params");
+        debug!("from_lang: {}", from_lang);
+        debug!("to_lang: {}", to_lang);
         if let (Ok(from), Ok(to)) = (Language::from_str(from_lang), Language::from_str(to_lang)) {
             Ok(GoogleTranslateClient {
                 from_lang: from,
                 to_lang: to,
             })
         } else {
+            error!("from_lang: {}", from_lang);
+            error!("to_lang: {}", to_lang);
             Err("found unsupported language. see '-l' option")
         }
     }
 
     pub fn translate(&self, text: String) -> Result<GoogleTranslateResult, Error> {
-        let client = Client::new();
-        let response = client
+        trace!("enter GoogleTranslateClient::translate");
+        debug!("text to translate:\n----------\n{}\n----------", text);
+
+        let request = Client::new()
             .post("https://translate.google.com/translate_a/single")
             .header(
                 USER_AGENT,
@@ -63,11 +70,20 @@ impl GoogleTranslateClient {
                 ("otf", "2"),
                 ("iid", "1dd3b944-fa62-4b55-b330-74909a99969e"),
             ])
-            .form(&[("sl", self.from_lang.get_str("code").unwrap()), ("tl", self.to_lang.get_str("code").unwrap()), ("q", &text)])
-            .send();
+            .form(&[("sl", self.from_lang.get_str("code").unwrap()), ("tl", self.to_lang.get_str("code").unwrap()), ("q", &text)]);
+        debug!("request:\n----------\n{:?}\n----------", request);
+
+        let response = request.send();
+        debug!(
+            "reqwest raw response:\n----------\n{:?}\n----------",
+            response
+        );
+
         match response {
             Ok(mut r) => match r.json::<GoogleTranslateResponse>() {
                 Ok(j) => {
+                    debug!("response from Google:\n----------\n{:?}\n----------", j);
+
                     let sentences = j
                         .sentences
                         .iter()
@@ -76,7 +92,11 @@ impl GoogleTranslateClient {
                             translated: s.translated.clone(),
                         })
                         .collect();
-                    debug!("{:?}", j);
+                    debug!(
+                        "collected sentences:\n----------\n{:?}\n----------",
+                        sentences
+                    );
+
                     Ok(GoogleTranslateResult {
                         from_lang: Language::from_str(&j.src).unwrap(),
                         to_lang: Language::from_str(self.to_lang.get_str("code").unwrap()).unwrap(),
@@ -96,12 +116,14 @@ pub fn supported_languages() -> Vec<String> {
     langs
 }
 
+#[derive(Debug)]
 pub struct GoogleTranslateResult {
     pub from_lang: Language,
     pub to_lang: Language,
     pub sentences: Vec<Sentence>,
 }
 
+#[derive(Debug)]
 pub struct Sentence {
     pub original: Option<String>,
     pub translated: Option<String>,
