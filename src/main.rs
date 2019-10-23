@@ -22,9 +22,6 @@ fn main() {
         println!("{}", o);
     }
 
-    //    App::new("translate")
-    //        .version()
-
     // do nothing including error reporting when failed to get clipboard
     if let Ok(t) = clipboard::get_contents() {
         match GoogleTranslateClient::new() {
