@@ -1,6 +1,6 @@
 # translate
 
-Translate clipboard text using Google Translate
+Small and handy CLI to translate clipboard text using Google Translate
 
 ## Setup
 
@@ -10,6 +10,8 @@ Translate clipboard text using Google Translate
 4. Run: `./target/release/translate -h`
 
 ## Usage
+
+Copy your text to the system clipboard then run:
 
 ```
 translate [FLAGS] [OPTIONS] --from <lang> --to <lang>
