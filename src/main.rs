@@ -55,18 +55,18 @@ fn main() {
         .verbosity(args.occurrences_of("verbosity") as usize)
         .timestamp(stderrlog::Timestamp::Millisecond)
         .init()
-        .unwrap();
+        .unwrap_or_default();
 
     trace!("get clipboard contents");
     if let Ok(t) = clipboard::get_contents() {
         match GoogleTranslateClient::new_with_params(
-            args.value_of("from").unwrap(),
-            args.value_of("to").unwrap(),
+            args.value_of("from").unwrap_or_default(),
+            args.value_of("to").unwrap_or_default(),
         ) {
             Ok(c) => {
                 let p = Printer::new_with_param(
-                    args.value_of("separator").unwrap().to_string(),
-                    args.value_of("theme").unwrap(),
+                    args.value_of("separator").unwrap_or_default().to_string(),
+                    args.value_of("theme").unwrap_or_default(),
                 );
                 let result = c.translate(t).expect("failed to translate text");
                 p.print(result);

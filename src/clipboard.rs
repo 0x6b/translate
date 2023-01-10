@@ -6,11 +6,11 @@ pub fn get_contents() -> Result<String, Box<dyn Error>> {
         ClipboardProvider::new().expect("failed to access system clipboard");
     match clipboard.get_contents() {
         Ok(content) => {
-            let result = content.trim();
+            let result = content.trim().to_string();
             if result.is_empty() {
                 return Err(Box::from("empty clipboard"));
             }
-            Ok(result.to_string())
+            Ok(result)
         }
         Err(err) => Err(err),
     }

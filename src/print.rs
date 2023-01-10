@@ -1,9 +1,11 @@
-use crate::client::{GoogleTranslateResult, Language, Sentence};
+use std::str::FromStr;
+
 use colored::*;
 use log::{debug, trace};
-use std::str::FromStr;
 use strum::EnumProperty;
 use textwrap::fill;
+
+use crate::client::{GoogleTranslateResult, Language, Sentence};
 
 pub struct Printer {
     text_width: usize,
@@ -34,7 +36,7 @@ impl Printer {
         Printer {
             text_width,
             sep_char,
-            theme: Theme::from_str(theme).unwrap(),
+            theme: Theme::from_str(theme).unwrap_or_default(),
         }
     }
 
@@ -51,10 +53,10 @@ impl Printer {
             "{:>width$}",
             format!(
                 "{} → {}",
-                from.get_str("lang").unwrap(),
-                to.get_str("lang").unwrap()
+                from.get_str("lang").unwrap_or_default(),
+                to.get_str("lang").unwrap_or_default()
             )
-            .color(self.theme.get_str("default").unwrap()),
+                .color(self.theme.get_str("default").unwrap_or_default()),
             width = self.text_width
         );
     }
@@ -62,15 +64,15 @@ impl Printer {
     fn print_sentence(&self, sentence: Sentence) {
         if let (Some(o), Some(t)) = (sentence.original, sentence.translated) {
             self.print_separator();
-            self.print_text(o, self.theme.get_str("default").unwrap());
-            self.print_text(t, self.theme.get_str("highlight").unwrap());
+            self.print_text(o, self.theme.get_str("default").unwrap_or_default());
+            self.print_text(t, self.theme.get_str("highlight").unwrap_or_default());
         }
     }
 
     fn print_separator(&self) {
         self.print_text(
             self.sep_char.repeat(self.text_width),
-            self.theme.get_str("default").unwrap(),
+            self.theme.get_str("default").unwrap_or_default(),
         );
     }
 
@@ -79,16 +81,28 @@ impl Printer {
     }
 }
 
+impl Default for Printer {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 #[derive(Debug, EnumIter, EnumString, EnumProperty)]
 pub enum Theme {
     #[strum(
-        serialize = "dark",
-        props(highlight = "bright white", default = "bright black")
+    serialize = "dark",
+    props(highlight = "bright white", default = "bright black")
     )]
     Dark,
     #[strum(
-        serialize = "light",
-        props(highlight = "black", default = "bright black")
+    serialize = "light",
+    props(highlight = "black", default = "bright black")
     )]
     Light,
+}
+
+impl Default for Theme {
+    fn default() -> Self {
+        Theme::Dark
+    }
 }
