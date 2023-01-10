@@ -130,40 +130,17 @@ pub struct Sentence {
 }
 
 #[derive(Default, Debug, Deserialize)]
+struct GoogleTranslateResponse {
+    sentences: Vec<GoogleTranslateSentence>,
+    src: String,
+}
+
+#[derive(Default, Debug, Deserialize)]
 struct GoogleTranslateSentence {
     #[serde(rename = "orig")]
     pub original: Option<String>,
     #[serde(rename = "trans")]
     pub translated: Option<String>,
-    backend: Option<i64>,
-    translation_engine_debug_info: Option<Vec<TranslationEngineDebugInfo>>,
-    translit: Option<String>,
-}
-
-#[derive(Default, Debug, Deserialize)]
-struct GoogleTranslateResponse {
-    sentences: Vec<GoogleTranslateSentence>,
-    src: String,
-    confidence: f64,
-    ld_result: LdResult,
-}
-
-#[derive(Default, Debug, Deserialize)]
-struct TranslationEngineDebugInfo {
-    model_tracking: ModelTracking,
-}
-
-#[derive(Default, Debug, Deserialize)]
-struct ModelTracking {
-    checkpoint_md5: String,
-    launch_doc: String,
-}
-
-#[derive(Default, Debug, Deserialize)]
-struct LdResult {
-    srclangs: Vec<String>,
-    srclangs_confidences: Vec<f64>,
-    extended_srclangs: Vec<String>,
 }
 
 // https://cloud.google.com/translate/docs/languages
