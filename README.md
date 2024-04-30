@@ -14,22 +14,17 @@ Small and handy CLI to translate clipboard text using Google Translate
 Copy your text to the system clipboard then run:
 
 ```
-translate [FLAGS] [OPTIONS] --from <lang> --to <lang>
+Usage: translate [OPTIONS]
+
+Options:
+  -f, --from <FROM>            language code translated from [default: auto]
+  -t, --to <TO>                language code translated to [default: ja]
+  -l, --list                   Lists available language codes and exit
+      --theme <THEME>          color scheme to display result [default: dark]
+      --separator <SEPARATOR>  separate character [default: ─]
+  -h, --help                   Print help
+  -V, --version                Print version
 ```
-
-### Flags
-
-- `-l`, `--list`: Lists available language codes and exit
-- `-v`: Specifies message verbosity (-v: warn, -vv: info, -vvv: debug, -vvvv: trace)
-- `-h`, `--help`: Prints help information
-- `-V`, `--version`: Prints version information
-
-### Options
-
-- `-f <lang>`, `--from <lang>` language code translated from [default: `auto`]
-- `-t <lang>`, `--to <lang>` language code translated to [default: `ja`]
-- `--theme <dark|light>` color scheme to display result [default: `dark`][possible values: `dark`, `light`]
-- `--separator <char>` separate character [default: `─`]
 
 ## References
 
