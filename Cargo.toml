@@ -1,6 +1,6 @@
 [package]
 name = "translate"
-version = "0.1.0"
+version = "0.1.1"
 authors = ["0x6b"]
 edition = "2021"
 description = "Translate clipboard text using Google Translate"
@@ -17,15 +17,15 @@ path = "src/main.rs"
 reqwest = { version = "0.12.4", features = ["json"] }
 serde = { version = "1.0.199", features = ["derive"] }
 serde_json = "1.0.116"
-clipboard = "0.5.0"
 textwrap = "0.16.1"
 colored = "2.1.0"
 clap = { version = "4.5.4", features = ["derive"] }
 strum = "0.26.2"
 strum_macros = "0.26.2"
 log = "0.4.21"
-stderrlog = "0.6.0"
 termsize = "0.1.6"
-tokio = { version = "1.37.0", features = ["full"] }
+tokio = { version = "1.37.0", features = ["rt-multi-thread", "macros"] }
 anyhow = "1.0.82"
 arboard = "3.4.0"
+tracing = "0.1.40"
+tracing-subscriber = "0.3.18"

@@ -7,7 +7,6 @@ use translate::{
     client::{supported_languages, GoogleTranslateClient},
     clipboard,
     print::{Printer, Theme},
-    verbosity::Verbosity,
 };
 
 #[derive(Parser)]
@@ -32,14 +31,12 @@ struct Args {
     /// separate character
     #[clap(long, default_value = "\u{2500}")]
     separator: char,
-
-    /// Specifies message verbosity (-v: warn, -vv: info, -vvv: debug, -vvvv: trace)
-    #[clap(short, long, default_value = "0")]
-    verbosity: Verbosity,
 }
 
 #[tokio::main]
 async fn main() -> Result<()> {
+    tracing_subscriber::fmt::init();
+
     let args = Args::parse();
 
     if args.list {
@@ -49,13 +46,6 @@ async fn main() -> Result<()> {
         }
         exit(0);
     }
-
-    stderrlog::new()
-        .module(module_path!())
-        .verbosity(args.verbosity)
-        .timestamp(stderrlog::Timestamp::Millisecond)
-        .init()
-        .unwrap_or_default();
 
     trace!("get clipboard contents");
     if let Ok(t) = clipboard::get_contents() {
