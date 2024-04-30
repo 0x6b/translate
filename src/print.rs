@@ -1,8 +1,7 @@
-use std::str::FromStr;
-
 use colored::*;
 use log::{debug, trace};
 use strum::EnumProperty;
+use strum_macros::{EnumIter, EnumProperty, EnumString};
 use textwrap::fill;
 
 use crate::client::{GoogleTranslateResult, Language, Sentence};
@@ -22,7 +21,7 @@ impl Printer {
         }
     }
 
-    pub fn new_with_param(sep_char: String, theme: &str) -> Printer {
+    pub fn new_with_param(sep_char: String, theme: &Theme) -> Printer {
         trace!("enter Printer::new_with_params");
 
         let size = termsize::get();
@@ -33,11 +32,7 @@ impl Printer {
 
         debug!("text_width: {}", text_width);
         debug!("sep_char: {}", sep_char);
-        Printer {
-            text_width,
-            sep_char,
-            theme: Theme::from_str(theme).unwrap_or_default(),
-        }
+        Printer { text_width, sep_char, theme: *theme }
     }
 
     pub fn print(&self, result: GoogleTranslateResult) {
@@ -56,7 +51,7 @@ impl Printer {
                 from.get_str("lang").unwrap_or_default(),
                 to.get_str("lang").unwrap_or_default()
             )
-                .color(self.theme.get_str("default").unwrap_or_default()),
+            .color(self.theme.get_str("default").unwrap_or_default()),
             width = self.text_width
         );
     }
@@ -87,17 +82,11 @@ impl Default for Printer {
     }
 }
 
-#[derive(Debug, EnumIter, EnumString, EnumProperty)]
+#[derive(Debug, Clone, Copy, EnumIter, EnumString, EnumProperty)]
 pub enum Theme {
-    #[strum(
-    serialize = "dark",
-    props(highlight = "bright white", default = "bright black")
-    )]
+    #[strum(serialize = "dark", props(highlight = "bright white", default = "bright black"))]
     Dark,
-    #[strum(
-    serialize = "light",
-    props(highlight = "black", default = "bright black")
-    )]
+    #[strum(serialize = "light", props(highlight = "black", default = "bright black"))]
     Light,
 }
 

@@ -1,15 +1,16 @@
 //! Google Translate client
 
 use core::fmt;
+use std::str::FromStr;
+
 use log::{debug, error, trace};
 use reqwest::{
     header::{HeaderValue, USER_AGENT},
     Client, Error,
 };
-use serde_derive::Deserialize;
-use std::str::FromStr;
-use strum::EnumProperty;
-use strum::IntoEnumIterator;
+use serde::Deserialize;
+use strum::{EnumProperty, IntoEnumIterator};
+use strum_macros::{EnumIter, EnumProperty, EnumString};
 
 pub struct GoogleTranslateClient {
     pub from_lang: Language,
@@ -32,10 +33,7 @@ impl GoogleTranslateClient {
         debug!("from_lang: {}", from_lang);
         debug!("to_lang: {}", to_lang);
         if let (Ok(from), Ok(to)) = (Language::from_str(from_lang), Language::from_str(to_lang)) {
-            Ok(GoogleTranslateClient {
-                from_lang: from,
-                to_lang: to,
-            })
+            Ok(GoogleTranslateClient { from_lang: from, to_lang: to })
         } else {
             error!("from_lang: {}", from_lang);
             error!("to_lang: {}", to_lang);
@@ -43,7 +41,7 @@ impl GoogleTranslateClient {
         }
     }
 
-    pub fn translate(&self, text: String) -> Result<GoogleTranslateResult, Error> {
+    pub async fn translate(&self, text: String) -> Result<GoogleTranslateResult, Error> {
         trace!("enter GoogleTranslateClient::translate");
         debug!("text to translate:\n----------\n{}\n----------", text);
 
@@ -74,13 +72,10 @@ impl GoogleTranslateClient {
         debug!("request:\n----------\n{:?}\n----------", request);
 
         let response = request.send();
-        debug!(
-            "reqwest raw response:\n----------\n{:?}\n----------",
-            response
-        );
+        // debug!("reqwest raw response:\n----------\n{:?}\n----------", response);
 
-        match response {
-            Ok(mut r) => match r.json::<GoogleTranslateResponse>() {
+        match response.await {
+            Ok(r) => match r.json::<GoogleTranslateResponse>().await {
                 Ok(j) => {
                     debug!("response from Google:\n----------\n{:?}\n----------", j);
 
@@ -92,10 +87,7 @@ impl GoogleTranslateClient {
                             translated: s.translated.clone(),
                         })
                         .collect();
-                    debug!(
-                        "collected sentences:\n----------\n{:?}\n----------",
-                        sentences
-                    );
+                    debug!("collected sentences:\n----------\n{:?}\n----------", sentences);
 
                     Ok(GoogleTranslateResult {
                         from_lang: Language::from_str(&j.src).unwrap(),
@@ -174,17 +166,11 @@ pub enum Language {
     Ca,
     #[strum(serialize = "ceb", props(code = "ceb", lang = "Cebuano"))]
     Ceb,
-    #[strum(
-        serialize = "zhcn",
-        props(code = "zhcn", lang = "Chinese (Simplified)")
-    )]
+    #[strum(serialize = "zhcn", props(code = "zhcn", lang = "Chinese (Simplified)"))]
     ZhCn,
     #[strum(serialize = "zh", props(code = "zh", lang = "Chinese (Simplified)"))]
     Zh,
-    #[strum(
-        serialize = "zhtw",
-        props(code = "zhtw", lang = "Chinese (Traditional)")
-    )]
+    #[strum(serialize = "zhtw", props(code = "zhtw", lang = "Chinese (Traditional)"))]
     ZhTw,
     #[strum(serialize = "co", props(code = "co", lang = "Corsican"))]
     Co,
@@ -300,10 +286,7 @@ pub enum Language {
     Fa,
     #[strum(serialize = "pl", props(code = "pl", lang = "Polish"))]
     Pl,
-    #[strum(
-        serialize = "pt",
-        props(code = "pt", lang = "Portuguese (Portugal, Brazil)")
-    )]
+    #[strum(serialize = "pt", props(code = "pt", lang = "Portuguese (Portugal, Brazil)"))]
     Pt,
     #[strum(serialize = "pa", props(code = "pa", lang = "Punjabi"))]
     Pa,
@@ -373,11 +356,6 @@ pub enum Language {
 
 impl fmt::Display for Language {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
-        write!(
-            f,
-            "{} - {}",
-            self.get_str("code").unwrap(),
-            self.get_str("lang").unwrap()
-        )
+        write!(f, "{} - {}", self.get_str("code").unwrap(), self.get_str("lang").unwrap())
     }
 }
