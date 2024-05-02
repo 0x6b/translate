@@ -1,12 +1,12 @@
 use colored::*;
 use log::{debug, trace};
 use strum::EnumProperty;
-use strum_macros::{EnumIter, EnumProperty, EnumString};
 use textwrap::fill;
 
 use crate::{
     google_translate_result::{GoogleTranslateResult, Sentence},
     language::Language,
+    theme::Theme,
 };
 
 pub struct Printer {
@@ -33,8 +33,8 @@ impl Printer {
             Some(s) => s.cols as usize - 1,
         };
 
-        debug!("text_width: {}", text_width);
-        debug!("sep_char: {}", sep_char);
+        debug!("text_width: {text_width}");
+        debug!("sep_char: {sep_char}");
         Printer { text_width, sep_char, theme: *theme }
     }
 
@@ -83,13 +83,4 @@ impl Default for Printer {
     fn default() -> Self {
         Self::new()
     }
-}
-
-#[derive(Default, Debug, Clone, Copy, EnumIter, EnumString, EnumProperty)]
-pub enum Theme {
-    #[strum(serialize = "dark", props(highlight = "bright white", default = "bright black"))]
-    #[default]
-    Dark,
-    #[strum(serialize = "light", props(highlight = "black", default = "bright black"))]
-    Light,
 }

@@ -41,17 +41,17 @@ where
 impl GoogleTranslateClient<Uninitialized> {
     pub async fn try_new() -> Result<GoogleTranslateClient<Initialized>> {
         let Uninitialized { from, to, list, theme, separator } = Uninitialized::parse();
-        trace!("from: {}", from);
-        trace!("to: {}", to);
-        trace!("list: {}", list);
-        trace!("theme: {:?}", theme);
-        trace!("separator: {}", separator);
+        trace!("from: {from}");
+        trace!("to: {to}");
+        trace!("list: {list}");
+        trace!("theme: {theme}");
+        trace!("separator: {separator}");
 
         if list {
             println!("Supported languages:");
-            for lang in supported_languages() {
-                println!("  {lang}");
-            }
+            let mut langs: Vec<_> = Language::iter().map(|x| format!("{x}")).collect();
+            langs.sort();
+            langs.iter().for_each(|lang| println!("  {lang}"));
             exit(0);
         }
 
@@ -102,9 +102,9 @@ impl GoogleTranslateClient<Initialized> {
             .form(&[("sl", self.from_lang.get_str("code").unwrap()), ("tl", self.to_lang.get_str("code").unwrap()), ("q", &self.text)]);
         debug!("request:\n----------\n{:?}\n----------", request);
 
-        let response = request.send();
+        let response = request.send().await;
 
-        match response.await {
+        match response {
             Ok(r) => match r.json::<GoogleTranslateResponse>().await {
                 Ok(j) => {
                     debug!("response from Google:\n----------\n{:?}\n----------", j);
@@ -130,10 +130,4 @@ impl GoogleTranslateClient<Initialized> {
             Err(err) => Err(err.into()),
         }
     }
-}
-
-pub fn supported_languages() -> Vec<String> {
-    let mut langs: Vec<_> = Language::iter().map(|x| format!("{}", x)).collect();
-    langs.sort();
-    langs
 }
