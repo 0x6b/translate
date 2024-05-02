@@ -1,10 +1,13 @@
 use colored::*;
 use log::{debug, trace};
 use strum::EnumProperty;
-use strum_macros::{EnumIter, EnumProperty, EnumString};
 use textwrap::fill;
 
-use crate::client::{GoogleTranslateResult, Language, Sentence};
+use crate::{
+    google_translate_result::{GoogleTranslateResult, Sentence},
+    language::Language,
+    theme::Theme,
+};
 
 pub struct Printer {
     text_width: usize,
@@ -21,7 +24,7 @@ impl Printer {
         }
     }
 
-    pub fn new_with_param(sep_char: String, theme: &Theme) -> Printer {
+    pub fn new_with_params(sep_char: String, theme: &Theme) -> Printer {
         trace!("enter Printer::new_with_params");
 
         let size = termsize::get();
@@ -30,8 +33,8 @@ impl Printer {
             Some(s) => s.cols as usize - 1,
         };
 
-        debug!("text_width: {}", text_width);
-        debug!("sep_char: {}", sep_char);
+        debug!("text_width: {text_width}");
+        debug!("sep_char: {sep_char}");
         Printer { text_width, sep_char, theme: *theme }
     }
 
@@ -79,19 +82,5 @@ impl Printer {
 impl Default for Printer {
     fn default() -> Self {
         Self::new()
-    }
-}
-
-#[derive(Debug, Clone, Copy, EnumIter, EnumString, EnumProperty)]
-pub enum Theme {
-    #[strum(serialize = "dark", props(highlight = "bright white", default = "bright black"))]
-    Dark,
-    #[strum(serialize = "light", props(highlight = "black", default = "bright black"))]
-    Light,
-}
-
-impl Default for Theme {
-    fn default() -> Self {
-        Theme::Dark
     }
 }
