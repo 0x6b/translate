@@ -4,7 +4,10 @@ use strum::EnumProperty;
 use strum_macros::{EnumIter, EnumProperty, EnumString};
 use textwrap::fill;
 
-use crate::client::{GoogleTranslateResult, Language, Sentence};
+use crate::{
+    google_translate_result::{GoogleTranslateResult, Sentence},
+    language::Language,
+};
 
 pub struct Printer {
     text_width: usize,
