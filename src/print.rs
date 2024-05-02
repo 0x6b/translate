@@ -82,16 +82,11 @@ impl Default for Printer {
     }
 }
 
-#[derive(Debug, Clone, Copy, EnumIter, EnumString, EnumProperty)]
+#[derive(Default, Debug, Clone, Copy, EnumIter, EnumString, EnumProperty)]
 pub enum Theme {
     #[strum(serialize = "dark", props(highlight = "bright white", default = "bright black"))]
+    #[default]
     Dark,
     #[strum(serialize = "light", props(highlight = "black", default = "bright black"))]
     Light,
-}
-
-impl Default for Theme {
-    fn default() -> Self {
-        Theme::Dark
-    }
 }
