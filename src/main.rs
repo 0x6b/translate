@@ -51,7 +51,7 @@ async fn main() -> Result<()> {
     if let Ok(t) = clipboard::get_contents() {
         match GoogleTranslateClient::new_with_params(args.from.as_str(), args.to.as_str()) {
             Ok(c) => {
-                let p = Printer::new_with_param(args.separator.to_string(), &args.theme);
+                let p = Printer::new_with_params(args.separator.to_string(), &args.theme);
                 let result = c.translate(t).await.expect("failed to translate text");
                 p.print(result);
             }

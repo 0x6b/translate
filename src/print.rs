@@ -21,7 +21,7 @@ impl Printer {
         }
     }
 
-    pub fn new_with_param(sep_char: String, theme: &Theme) -> Printer {
+    pub fn new_with_params(sep_char: String, theme: &Theme) -> Printer {
         trace!("enter Printer::new_with_params");
 
         let size = termsize::get();
