@@ -11,26 +11,26 @@ use translate::{
 
 #[derive(Parser)]
 #[clap(version, author)]
-struct Args {
+pub struct Args {
     /// language code translated from
     #[clap(short, long, default_value = "auto")]
-    from: String,
+    pub from: String,
 
     /// language code translated to
     #[clap(short, long, default_value = "ja")]
-    to: String,
+    pub to: String,
 
     /// Lists available language codes and exit
     #[clap(short, long)]
-    list: bool,
+    pub list: bool,
 
     /// color scheme to display result
     #[clap(long, default_value = "dark")]
-    theme: Theme,
+    pub theme: Theme,
 
     /// separate character
     #[clap(long, default_value = "\u{2500}")]
-    separator: char,
+    pub separator: char,
 }
 
 #[tokio::main]
