@@ -4,9 +4,9 @@ use std::{
 };
 
 use strum::EnumProperty;
-use strum_macros::{EnumIter, EnumProperty, EnumString};
+use strum_macros::{EnumProperty, EnumString};
 
-#[derive(Default, Debug, Clone, Copy, EnumIter, EnumString, EnumProperty)]
+#[derive(Default, Debug, Clone, Copy, EnumString, EnumProperty)]
 pub enum Theme {
     #[strum(serialize = "dark", props(highlight = "bright white", default = "bright black"))]
     #[default]

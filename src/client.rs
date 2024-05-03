@@ -16,7 +16,7 @@ use crate::{
     google_translate_response::GoogleTranslateResponse,
     google_translate_result::{GoogleTranslateResult, Sentence},
     language::Language,
-    print::Printer,
+    printer::Printer,
     state::{Initialized, State, Uninitialized},
 };
 

@@ -27,11 +27,7 @@ impl Printer {
     pub fn new_with_params(sep_char: String, theme: &Theme) -> Printer {
         trace!("enter Printer::new_with_params");
 
-        let size = termsize::get();
-        let text_width: usize = match size {
-            None => 80,
-            Some(s) => s.cols as usize - 1,
-        };
+        let text_width = termsize::get().map(|s| s.cols as usize - 1).unwrap_or(80);
 
         debug!("text_width: {text_width}");
         debug!("sep_char: {sep_char}");
@@ -39,9 +35,7 @@ impl Printer {
     }
 
     pub fn print(&self, result: GoogleTranslateResult) {
-        for s in result.sentences {
-            self.print_sentence(s);
-        }
+        result.sentences.into_iter().for_each(|s| self.print_sentence(s));
         self.print_separator();
         self.print_languages(&result.from_lang, &result.to_lang);
     }

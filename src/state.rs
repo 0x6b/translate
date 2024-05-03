@@ -1,6 +1,6 @@
 use clap::Parser;
 
-use crate::{language::Language, print::Printer, theme::Theme};
+use crate::{language::Language, printer::Printer, theme::Theme};
 
 pub trait State {}
 impl State for Uninitialized {}
