@@ -1,5 +1,5 @@
 use anyhow::Result;
-use translate::client::GoogleTranslateClient;
+use translater::GoogleTranslateClient;
 
 #[tokio::main]
 async fn main() -> Result<()> {

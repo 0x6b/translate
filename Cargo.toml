@@ -6,7 +6,7 @@ edition = "2021"
 description = "Translate clipboard text using Google Translate"
 
 [lib]
-name = "translate"
+name = "translater"
 path = "src/lib.rs"
 
 [[bin]]

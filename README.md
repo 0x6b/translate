@@ -14,6 +14,8 @@ Small and handy CLI to translate clipboard text using Google Translate
 Copy your text to the system clipboard then run:
 
 ```
+Translate clipboard text using Google Translate
+
 Usage: translate [OPTIONS]
 
 Options:

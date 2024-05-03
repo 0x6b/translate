@@ -7,7 +7,7 @@ impl State for Uninitialized {}
 impl State for Initialized {}
 
 #[derive(Parser)]
-#[clap(version, author)]
+#[clap(version, author, about)]
 pub struct Uninitialized {
     /// language code translated from
     #[clap(short, long, default_value = "auto")]
