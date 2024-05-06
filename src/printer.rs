@@ -27,7 +27,8 @@ impl Printer {
     pub fn new_with_params(sep_char: String, theme: &Theme) -> Printer {
         trace!("enter Printer::new_with_params");
 
-        let text_width = termsize::get().map(|s| s.cols as usize - 1).unwrap_or(80);
+        let text_width = termsize::get().map(|s| s.cols as usize).unwrap_or(80);
+        let text_width = if text_width == 0 { 80 } else { text_width - 1 };
 
         debug!("text_width: {text_width}");
         debug!("sep_char: {sep_char}");
