@@ -29,3 +29,6 @@ anyhow = "1.0.82"
 arboard = "3.4.0"
 tracing = "0.1.40"
 tracing-subscriber = "0.3.18"
+
+[profile.release]
+opt-level = 1 # https://github.com/softprops/termsize/issues/19
