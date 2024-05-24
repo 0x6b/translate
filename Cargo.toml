@@ -23,7 +23,7 @@ clap = { version = "4.5.4", features = ["derive"] }
 strum = "0.26.2"
 strum_macros = "0.26.2"
 log = "0.4.21"
-termsize = "0.1.6"
+termsize = { git = "https://github.com/softprops/termsize" }
 tokio = { version = "1.37.0", features = ["rt-multi-thread", "macros"] }
 anyhow = "1.0.82"
 arboard = "3.4.0"
