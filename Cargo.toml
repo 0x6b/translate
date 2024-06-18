@@ -1,6 +1,6 @@
 [package]
 name = "translate"
-version = "0.1.7"
+version = "0.1.8"
 authors = ["0x6b"]
 edition = "2021"
 description = "Translate clipboard text using Google Translate"
@@ -23,12 +23,12 @@ clap = { version = "4.5.4", features = ["derive"] }
 strum = "0.26.2"
 strum_macros = "0.26.2"
 log = "0.4.21"
-termsize = { git = "https://github.com/softprops/termsize" }
 tokio = { version = "1.37.0", features = ["rt-multi-thread", "macros"] }
 anyhow = "1.0.86"
 arboard = "3.4.0"
 tracing = "0.1.40"
 tracing-subscriber = "0.3.18"
+termsize = "0.1.8"
 
 [profile.release]
 opt-level = 1 # https://github.com/softprops/termsize/issues/19
