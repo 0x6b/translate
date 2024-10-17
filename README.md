@@ -22,7 +22,7 @@ Options:
   -f, --from <FROM>            language code translated from [default: auto]
   -t, --to <TO>                language code translated to [default: ja]
   -l, --list                   Lists available language codes and exit
-      --theme <THEME>          color scheme to display result [default: dark]
+      --theme <THEME>          color scheme to display result [default: auto]
       --separator <SEPARATOR>  separate character [default: ─]
   -h, --help                   Print help
   -V, --version                Print version
