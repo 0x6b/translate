@@ -1,6 +1,6 @@
 # translate
 
-Small and handy CLI to translate clipboard text using Google Translate
+Small and handy CLI to translate clipboard text using Google Translate.
 
 ## Setup
 

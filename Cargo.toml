@@ -14,21 +14,18 @@ name = "translate"
 path = "src/main.rs"
 
 [dependencies]
-reqwest = { version = "0.12.4", features = ["json"] }
-serde = { version = "1.0.202", features = ["derive"] }
-serde_json = "1.0.117"
+reqwest = { version = "0.12.8", features = ["json"] }
+serde = { version = "1.0.210", features = ["derive"] }
+serde_json = "1.0.128"
 textwrap = "0.16.1"
 colored = "2.1.0"
-clap = { version = "4.5.4", features = ["derive"] }
-strum = "0.26.2"
-strum_macros = "0.26.2"
-log = "0.4.21"
-tokio = { version = "1.37.0", features = ["rt-multi-thread", "macros"] }
-anyhow = "1.0.86"
-arboard = "3.4.0"
+clap = { version = "4.5.20", features = ["derive"] }
+strum = "0.26.3"
+strum_macros = "0.26.4"
+log = "0.4.22"
+tokio = { version = "1.40.0", features = ["rt-multi-thread", "macros"] }
+anyhow = "1.0.89"
+arboard = "3.4.1"
 tracing = "0.1.40"
 tracing-subscriber = "0.3.18"
-termsize = "0.1.8"
-
-[profile.release]
-opt-level = 1 # https://github.com/softprops/termsize/issues/19
+termsize = "0.1.9"
