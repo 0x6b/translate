@@ -16,14 +16,6 @@ pub struct Printer {
 }
 
 impl Printer {
-    pub fn new() -> Printer {
-        Printer {
-            text_width: 80,
-            sep_char: "\u{2500}".to_owned(),
-            theme: Theme::Dark,
-        }
-    }
-
     pub fn new_with_params(sep_char: String, theme: &Theme) -> Printer {
         trace!("enter Printer::new_with_params");
 
@@ -32,7 +24,7 @@ impl Printer {
 
         debug!("text_width: {text_width}");
         debug!("sep_char: {sep_char}");
-        Printer { text_width, sep_char, theme: *theme }
+        Printer { text_width, sep_char, theme: theme.clone() }
     }
 
     pub fn print(&self, result: GoogleTranslateResult) {
@@ -49,7 +41,7 @@ impl Printer {
                 from.get_str("lang").unwrap_or_default(),
                 to.get_str("lang").unwrap_or_default()
             )
-            .color(self.theme.get_str("default").unwrap_or_default()),
+            .color(self.theme.to_string()),
             width = self.text_width
         );
     }
@@ -57,25 +49,16 @@ impl Printer {
     fn print_sentence(&self, sentence: Sentence) {
         if let (Some(o), Some(t)) = (sentence.original, sentence.translated) {
             self.print_separator();
-            self.print_text(o, self.theme.get_str("default").unwrap_or_default());
-            self.print_text(t, self.theme.get_str("highlight").unwrap_or_default());
+            self.print_text(o, self.theme.as_ref()[0]);
+            self.print_text(t, self.theme.as_ref()[1]);
         }
     }
 
     fn print_separator(&self) {
-        self.print_text(
-            self.sep_char.repeat(self.text_width),
-            self.theme.get_str("default").unwrap_or_default(),
-        );
+        self.print_text(self.sep_char.repeat(self.text_width), self.theme.as_ref()[0]);
     }
 
     fn print_text(&self, text: String, color: &str) {
         println!("{}", fill(text.trim(), self.text_width).color(color));
-    }
-}
-
-impl Default for Printer {
-    fn default() -> Self {
-        Self::new()
     }
 }
