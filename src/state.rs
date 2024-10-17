@@ -10,23 +10,23 @@ impl State for Initialized {}
 #[clap(version, author, about)]
 pub struct Uninitialized {
     /// language code translated from
-    #[clap(short, long, default_value = "auto")]
+    #[arg(short, long, default_value = "auto")]
     pub from: String,
 
     /// language code translated to
-    #[clap(short, long, default_value = "ja")]
+    #[arg(short, long, default_value = "ja")]
     pub to: String,
 
     /// Lists available language codes and exit
-    #[clap(short, long)]
+    #[arg(short, long)]
     pub list: bool,
 
     /// color scheme to display result
-    #[clap(long, default_value = "dark")]
+    #[arg(long, default_value = "auto")]
     pub theme: Theme,
 
     /// separate character
-    #[clap(long, default_value = "\u{2500}")]
+    #[arg(long, default_value = "\u{2500}")]
     pub separator: char,
 }
 
