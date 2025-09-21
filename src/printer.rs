@@ -24,7 +24,7 @@ impl Printer {
 
         debug!("text_width: {text_width}");
         debug!("sep_char: {sep_char}");
-        Printer { text_width, sep_char, theme: theme.clone() }
+        Printer { text_width, sep_char, theme: *theme }
     }
 
     pub fn print(&self, result: GoogleTranslateResult) {
