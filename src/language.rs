@@ -1,4 +1,4 @@
-use core::fmt;
+use core::fmt::{Display, Error, Formatter};
 
 use strum::EnumProperty;
 use strum_macros::{EnumIter, EnumProperty, EnumString};
@@ -222,8 +222,8 @@ pub enum Language {
     Zu,
 }
 
-impl fmt::Display for Language {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> Result<(), fmt::Error> {
+impl Display for Language {
+    fn fmt(&self, f: &mut Formatter<'_>) -> Result<(), Error> {
         write!(f, "{} - {}", self.get_str("code").unwrap(), self.get_str("lang").unwrap())
     }
 }

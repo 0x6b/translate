@@ -6,13 +6,13 @@ use anyhow::Result;
 use clap::Parser;
 use log::{debug, trace};
 use reqwest::{
-    header::{HeaderValue, USER_AGENT},
     Client,
+    header::{HeaderValue, USER_AGENT},
 };
 use strum::{EnumProperty, IntoEnumIterator};
 
 use crate::{
-    clipboard,
+    clipboard::get_contents,
     google_translate_response::GoogleTranslateResponse,
     google_translate_result::{GoogleTranslateResult, Sentence},
     language::Language,
@@ -39,7 +39,7 @@ where
 }
 
 impl GoogleTranslateClient<Uninitialized> {
-    pub async fn try_new() -> Result<GoogleTranslateClient<Initialized>> {
+    pub fn try_new() -> Result<GoogleTranslateClient<Initialized>> {
         let Uninitialized { from, to, list, theme, separator } = Uninitialized::parse();
         trace!("from: {from}");
         trace!("to: {to}");
@@ -57,7 +57,7 @@ impl GoogleTranslateClient<Uninitialized> {
 
         let from_lang = Language::from_str(&from)?;
         let to_lang = Language::from_str(&to)?;
-        let text = clipboard::get_contents()?;
+        let text = get_contents()?;
         let printer = Printer::new_with_params(separator.to_string(), &theme);
 
         Ok(GoogleTranslateClient {
@@ -100,14 +100,14 @@ impl GoogleTranslateClient<Initialized> {
                 ("iid", "1dd3b944-fa62-4b55-b330-74909a99969e"),
             ])
             .form(&[("sl", self.from_lang.get_str("code").unwrap()), ("tl", self.to_lang.get_str("code").unwrap()), ("q", &self.text)]);
-        debug!("request:\n----------\n{:?}\n----------", request);
+        debug!("request:\n----------\n{request:?}\n----------");
 
         let response = request.send().await;
 
         match response {
             Ok(r) => match r.json::<GoogleTranslateResponse>().await {
                 Ok(j) => {
-                    debug!("response from Google:\n----------\n{:?}\n----------", j);
+                    debug!("response from Google:\n----------\n{j:?}\n----------");
 
                     let sentences = j
                         .sentences
@@ -117,7 +117,7 @@ impl GoogleTranslateClient<Initialized> {
                             translated: s.translated.clone(),
                         })
                         .collect();
-                    debug!("collected sentences:\n----------\n{:?}\n----------", sentences);
+                    debug!("collected sentences:\n----------\n{sentences:?}\n----------");
 
                     Ok(GoogleTranslateResult {
                         from_lang: Language::from_str(&j.src).unwrap(),

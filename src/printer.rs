@@ -1,6 +1,7 @@
 use colored::*;
 use log::{debug, trace};
 use strum::EnumProperty;
+use termsize::get;
 use textwrap::fill;
 
 use crate::{
@@ -19,7 +20,7 @@ impl Printer {
     pub fn new_with_params(sep_char: String, theme: &Theme) -> Printer {
         trace!("enter Printer::new_with_params");
 
-        let text_width = termsize::get().map(|s| s.cols as usize).unwrap_or(80);
+        let text_width = get().map_or(80, |s| s.cols as usize);
         let text_width = if text_width == 0 { 80 } else { text_width - 1 };
 
         debug!("text_width: {text_width}");
@@ -49,16 +50,16 @@ impl Printer {
     fn print_sentence(&self, sentence: Sentence) {
         if let (Some(o), Some(t)) = (sentence.original, sentence.translated) {
             self.print_separator();
-            self.print_text(o, self.theme.as_ref()[0]);
-            self.print_text(t, self.theme.as_ref()[1]);
+            self.print_text(&o, self.theme.as_ref()[0]);
+            self.print_text(&t, self.theme.as_ref()[1]);
         }
     }
 
     fn print_separator(&self) {
-        self.print_text(self.sep_char.repeat(self.text_width), self.theme.as_ref()[0]);
+        self.print_text(self.sep_char.repeat(self.text_width).as_str(), self.theme.as_ref()[0]);
     }
 
-    fn print_text(&self, text: String, color: &str) {
+    fn print_text(&self, text: &str, color: &str) {
         println!("{}", fill(text.trim(), self.text_width).color(color));
     }
 }

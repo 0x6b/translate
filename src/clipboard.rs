@@ -1,4 +1,4 @@
-use anyhow::{bail, Result};
+use anyhow::{Result, bail};
 use arboard::Clipboard;
 
 pub fn get_contents() -> Result<String> {

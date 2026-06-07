@@ -1,9 +1,10 @@
 use anyhow::Result;
+use tracing_subscriber::fmt::init;
 use translater::GoogleTranslateClient;
 
 #[tokio::main]
 async fn main() -> Result<()> {
-    tracing_subscriber::fmt::init();
+    init();
 
-    GoogleTranslateClient::try_new().await?.execute().await
+    GoogleTranslateClient::try_new()?.execute().await
 }
